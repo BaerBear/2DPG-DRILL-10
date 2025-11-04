@@ -36,6 +36,9 @@ class Bird:
         else:
             self.frame_offset = 5
 
+        self.x += self.face_dir * RUN_SPEED_PPS * game_framework.frame_time
+
+
     def draw(self):
         if self.face_dir == 1:
             self.image.clip_draw(int(self.frame) % self.frame_offset * 183, self.offset * 169, 183, 169, self.x, self.y, 90, 90)
