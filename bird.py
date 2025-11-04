@@ -20,21 +20,21 @@ class Bird:
             Bird.image = load_image("bird_animation.png")
         self.x, self.y = random.randint(100, 1500), random.randint(300, 500)
         self.frame = random.randint(0, FRAMES_PER_ACTION)
-        self.offset = 2
-        self.frame_offset = 5
+        self.frame_y_offset = 2
+        self.frame_x_offset = 5
         self.face_dir = random.randint(0, 1)
         if self.face_dir == 0: self.face_dir = -1
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
         if int(self.frame) % 5 == 0:
-            if self.offset == 0:
-                self.offset = 2
-            else: self.offset -= 1
-        if self.offset == 0:
-            self.frame_offset = 4
+            if self.frame_y_offset == 0:
+                self.frame_y_offset = 2
+            else: self.frame_y_offset -= 1
+        if self.frame_y_offset == 0:
+            self.frame_x_offset = 4
         else:
-            self.frame_offset = 5
+            self.frame_x_offset = 5
 
         self.x += self.face_dir * RUN_SPEED_PPS * game_framework.frame_time
 
@@ -43,6 +43,6 @@ class Bird:
 
     def draw(self):
         if self.face_dir == 1:
-            self.image.clip_draw(int(self.frame) % self.frame_offset * 183, self.offset * 169, 183, 169, self.x, self.y, 90, 90)
+            self.image.clip_draw(int(self.frame) % self.frame_x_offset * 183, self.frame_y_offset * 169, 183, 169, self.x, self.y, 90, 90)
         elif self.face_dir == -1:
-            self.image.clip_composite_draw(int(self.frame) % self.frame_offset * 183, self.offset * 169, 183, 169, 0, 'h', self.x, self.y, 90, 90)
+            self.image.clip_composite_draw(int(self.frame) % self.frame_x_offset * 183, self.frame_y_offset * 169, 183, 169, 0, 'h', self.x, self.y, 90, 90)
