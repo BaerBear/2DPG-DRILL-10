@@ -19,7 +19,7 @@ class Bird:
         if not Bird.image:
             Bird.image = load_image("bird_animation.png")
         self.x, self.y = random.randint(100, 1500), random.randint(300, 500)
-        self.frame = random.randint(0, FRAMES_PER_ACTION)
+        self.frame = random.randint(0, 13)
         self.frame_y_offset = 2
         self.frame_x_offset = 5
         self.face_dir = random.randint(0, 1)
