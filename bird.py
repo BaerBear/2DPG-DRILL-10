@@ -1,6 +1,10 @@
 from pico2d import load_image
 import random
 
+TIME_PER_ACTION = 0.2
+ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
+FRAMES_PER_ACTION = 15
+
 class Bird:
     image = None
     def __init__(self):
