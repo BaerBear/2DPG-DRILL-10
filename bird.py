@@ -7,8 +7,8 @@ TIME_PER_ACTION = 0.2
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
 FRAMES_PER_ACTION = 14
 
-PIXEL_PER_METER = (10.0 / 0.3)
-RUN_SPEED_KMPH = 70.0
+PIXEL_PER_METER = 30 / 0.35
+RUN_SPEED_KMPH = 60.0
 RUN_SPEED_MPM = (RUN_SPEED_KMPH * 1000.0 / 60.0)
 RUN_SPEED_MPS = (RUN_SPEED_MPM / 60.0)
 RUN_SPEED_PPS = (RUN_SPEED_MPS * PIXEL_PER_METER)
@@ -43,6 +43,6 @@ class Bird:
 
     def draw(self):
         if self.face_dir == 1:
-            self.image.clip_draw(int(self.frame) % self.frame_x_offset * 183, self.frame_y_offset * 169, 183, 169, self.x, self.y, 90, 90)
+            self.image.clip_draw(int(self.frame) % self.frame_x_offset * 183, self.frame_y_offset * 169, 183, 169, self.x, self.y, 30, 30)
         elif self.face_dir == -1:
-            self.image.clip_composite_draw(int(self.frame) % self.frame_x_offset * 183, self.frame_y_offset * 169, 183, 169, 0, 'h', self.x, self.y, 90, 90)
+            self.image.clip_composite_draw(int(self.frame) % self.frame_x_offset * 183, self.frame_y_offset * 169, 183, 169, 0, 'h', self.x, self.y, 30, 30)
