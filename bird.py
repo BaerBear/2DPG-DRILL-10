@@ -38,6 +38,8 @@ class Bird:
 
         self.x += self.face_dir * RUN_SPEED_PPS * game_framework.frame_time
 
+        if (self.x < 50 and self.face_dir == -1) or (self.x > 1550 and self.face_dir == 1):
+            self.face_dir *= -1
 
     def draw(self):
         if self.face_dir == 1:
