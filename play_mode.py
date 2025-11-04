@@ -1,5 +1,5 @@
 from pico2d import *
-
+from bird import Bird
 from boy import Boy
 from grass import Grass
 import game_world
@@ -24,6 +24,7 @@ def handle_events():
 def init():
     global boy
     global running
+    global birds
 
     running = True
     grass = Grass()
@@ -31,6 +32,10 @@ def init():
 
     boy = Boy()
     game_world.add_object(boy, 1)
+
+    birds = [Bird() for i in range(10)]
+    for i in range(10):
+        game_world.add_object(birds[i], 1)
 
 def update():
     game_world.update()
